@@ -85,8 +85,23 @@ public:
         {
             ans += max(0LL, (long long)(arr[i] - 1)) * 6;
         }
-        // adding 21 for the color switches (6 + 5 + 4 + 3 + 2 + 1)
-        cout << ans + 31 << endl;
+        int circular_skip = 5;
+        if (arr[0] > 0)
+        {
+            ans += 6;
+        }
+        for (int i = 5; i > 0; i--)
+        {
+            if (arr[i] > 0)
+            {
+                ans += circular_skip;
+                circular_skip = 5;
+            }
+            else {
+                circular_skip--;
+            }
+        }
+        cout << ans << endl;
     }
 };
 
